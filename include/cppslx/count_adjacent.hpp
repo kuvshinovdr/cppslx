@@ -35,9 +35,7 @@ namespace cppslx
     [[nodiscard]] constexpr auto count_pairwise(Range const& range, Pred&& pred = {})
         -> std::ranges::range_difference_t<Range>
     {
-        return ranges::count_if(
-            views::pairwise(range), 
-            unpack_into{std::forward<Pred>(pred)});
+        return count_adjacent<2>(range, std::forward<Pred>(pred));
     }
     
 }
